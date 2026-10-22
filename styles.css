@@ -289,9 +289,8 @@ strong {
   color: #fcfcfc;
   white-space: nowrap;
   font-weight: 400;
-  padding-left: 10px;
   will-change: transform;
-  animation: ticker 45s linear infinite;
+  animation: ticker 68s linear infinite;
 }
 
 /* Пример: стиль тикера во время обновления данных */
@@ -309,7 +308,7 @@ strong {
   }
 
   to {
-    transform: translateX(-33.33%);
+    transform: translateX(-50%);
   }
 }
 

@@ -138,6 +138,13 @@ function showToast(msg) {
 }
 
 // ── Update ticker time ────────────────────────────────────────
+// Две одинаковые половины: анимация сдвигает ровно на -50%, поэтому склейка бесшовная.
+// Только &nbsp; — обычный пробел в конце строки браузер обрезает и ломает ширину половин.
+function setTickerText(ticker, unit, repeats = 8) {
+  const half = unit.repeat(repeats);
+  ticker.innerHTML = half + half;
+}
+
 function updateTickerTime(baseDate = new Date()) {
   const now = new Date(baseDate);
   const currentHour = now.getHours();
@@ -157,9 +164,8 @@ function updateTickerTime(baseDate = new Date()) {
   
   window.lastTickerTimeStr = timeStr;
   // Обновляем тикеры на странице
-  const repeatingText = `Документ оновлено о ${timeStr} •&nbsp; `.repeat(16);
   document.querySelectorAll('.ticker-inner').forEach(ticker => {
-    ticker.innerHTML = repeatingText;
+    setTickerText(ticker, `Документ оновлено о ${timeStr} •&nbsp;&nbsp;`);
   });
 
   return timeStr; 
@@ -206,7 +212,7 @@ function initFabUpdate() {
     // Включаем режим обновления (меняем цвет и текст)
     tickers.forEach(ticker => {
       ticker.classList.add('ticker-updating');
-      ticker.innerHTML =`Потрібно почекати&nbsp;&nbsp;Оновлюємо документ •&nbsp;Потрібно почекати&nbsp;&nbsp;Оновлюємо документ •&nbsp;`.repeat(7);
+      setTickerText(ticker, `Потрібно почекати&nbsp;&nbsp;Оновлюємо документ •&nbsp;`);
     });
 
     updateTickers.forEach(ticker => {
@@ -228,12 +234,10 @@ function initFabUpdate() {
       const exactNow = new Date(); 
       const cleanTimeStr = formatCleanDate(exactNow);
       window.lastTickerTimeStr = cleanTimeStr;
-      const finalLines = `Документ оновлено о ${cleanTimeStr} •&nbsp; `.repeat(16);
-
       // Записываем финальный текст в РЕАЛЬНО существующие элементы
       freshTickers.forEach(ticker => {
         ticker.classList.remove('ticker-updating');
-        ticker.innerHTML = finalLines;
+        setTickerText(ticker, `Документ оновлено о ${cleanTimeStr} •&nbsp;&nbsp;`);
       });
 
       isUpdating = false;
